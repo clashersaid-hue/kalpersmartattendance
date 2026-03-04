@@ -1,0 +1,596 @@
+/* =========================================
+   1. GLOBAL RESET & THEME
+   ========================================= */
+:root {
+  --k-primary-dark: #0b2447; /* Navy Footer */
+  --k-primary-mid: #19376d; /* Navy Tombol Utama */
+  --k-accent-orange: #ff6d00; /* Orange Header */
+  --k-accent-yellow: #ffab00; /* Gradien Kuning */
+  --k-bg-body: #f8fafc; /* Putih Tulang */
+  --k-text-main: #1e293b;
+  --k-radius-card: 28px;
+  --k-radius-btn: 20px;
+  --k-shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+  --k-shadow-float: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  background-color: var(--k-bg-body);
+  color: var(--k-text-main);
+}
+
+/* Container Utama */
+.kalper-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* =========================================
+     2. HEADER WAVE & DECORATION
+     ========================================= */
+.kalper-header-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 32vh;
+  max-height: 300px;
+  background: linear-gradient(
+    135deg,
+    var(--k-accent-orange),
+    var(--k-accent-yellow)
+  );
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  z-index: 0;
+  box-shadow: 0 4px 20px rgba(255, 109, 0, 0.25);
+}
+
+.kalper-header-wave::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.3) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+  opacity: 0.6;
+}
+
+/* =========================================
+     3. ADMIN TRIGGER & DASHBOARD TRIGGER
+     ========================================= */
+.kalper-admin-trigger {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  color: white;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 50;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.kalper-admin-trigger:hover {
+  background: white;
+  color: var(--k-accent-orange);
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.kalper-admin-trigger:active {
+  transform: rotate(90deg) scale(0.9);
+}
+
+.kalper-dashboard-trigger {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  height: 48px;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 24px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 50;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.kalper-dashboard-trigger:hover {
+  background: white;
+  color: var(--k-accent-orange);
+  transform: scale(1.05);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Animasi mengecil saat tombol dashboard diklik */
+.kalper-dashboard-trigger:active {
+  transform: scale(0.9);
+  background: #f1f5f9;
+}
+
+/* =========================================
+     4. CONTENT CONTAINER & LOGO
+     ========================================= */
+.kalper-container {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 40px 20px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.kalper-logo-wrapper {
+  background: white;
+  padding: 12px;
+  border-radius: 50%;
+  box-shadow: var(--k-shadow-float);
+  margin-bottom: 10px;
+  animation: floatLogo 4s ease-in-out infinite;
+  transition: transform 0.3s;
+}
+
+/* Modifikasi logo agar bisa diklik */
+.clickable-logo {
+  cursor: pointer;
+}
+.clickable-logo:hover {
+  animation: none;
+  transform: scale(1.1);
+  box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.15);
+}
+.clickable-logo:active {
+  transform: scale(0.95);
+}
+
+.kalper-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+}
+
+@keyframes floatLogo {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.kalper-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+.kalper-card-wrapper {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  padding: 25px;
+  border-radius: var(--k-radius-card);
+  box-shadow: var(--k-shadow-float);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+     5. MENU BUTTONS
+     ========================================= */
+.kalper-grid-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.kalper-btn-menu {
+  border: none;
+  border-radius: var(--k-radius-btn);
+  padding: 20px 10px;
+  cursor: pointer;
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.kalper-btn-menu::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(255, 255, 255, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.kalper-btn-menu:hover::after {
+  opacity: 1;
+}
+.kalper-btn-menu:active {
+  transform: scale(0.95);
+}
+
+.kalper-icon {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.kalper-btn-manual {
+  width: 100%;
+  margin-top: 16px;
+  background: white;
+  border: 2px dashed #cbd5e1;
+  color: #64748b;
+  padding: 16px;
+  border-radius: var(--k-radius-btn);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s;
+}
+
+.kalper-btn-manual:active,
+.kalper-btn-manual:hover {
+  background: #fff7ed;
+  border-color: var(--k-accent-orange);
+  color: var(--k-accent-orange);
+}
+
+/* =========================================
+     6. SCANNER UI 
+     ========================================= */
+.kalper-btn-back {
+  background: #ef4444;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.kalper-btn-back:active {
+  transform: scale(0.98);
+}
+
+.kalper-scanner-box {
+  background: #000;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kalper-scanner-box video,
+.kalper-scanner-box canvas {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  object-fit: cover;
+}
+
+.kalper-scan-alert-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  max-width: 320px;
+  background: rgba(255, 255, 255, 0.98);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  animation: popAlert 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+@keyframes popAlert {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.alert-icon {
+  font-size: 3rem;
+  margin-bottom: 5px;
+  display: block;
+}
+.alert-title {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #1e293b;
+  display: block;
+}
+.alert-desc {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.text-success {
+  color: #10b981;
+}
+.text-error {
+  color: #ef4444;
+}
+
+/* =========================================
+     7. MODAL & INPUT
+     ========================================= */
+.kalper-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 36, 71, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.kalper-modal {
+  background: white;
+  width: 100%;
+  max-width: 350px;
+  padding: 30px;
+  border-radius: 30px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Style khusus untuk pop-up About */
+.kalper-about-modal {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  border-radius: 30px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: zoomIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.kalper-about-content {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.kalper-about-content p {
+  margin: 0 0 12px 0;
+}
+
+.kalper-about-content strong {
+  color: var(--k-primary-dark);
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.kalper-modal-header {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: var(--k-primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* PIN INPUT */
+.kalper-pin-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.kalper-pin-input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid #e2e8f0;
+  font-family: 'Courier New', monospace;
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 1.5rem;
+  color: var(--k-primary-mid);
+  background: transparent;
+  padding: 10px 0;
+  transition: 0.3s;
+  text-indent: 1.5rem;
+}
+
+.kalper-pin-input:focus {
+  outline: none;
+  border-color: var(--k-accent-orange);
+  transform: scale(1.05);
+}
+
+.kalper-pin-input::placeholder {
+  color: #cbd5e1;
+  font-size: 3rem;
+  opacity: 0.5;
+  letter-spacing: 1.5rem;
+}
+
+.kalper-modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn-cancel,
+.btn-submit {
+  padding: 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn-cancel:active,
+.btn-submit:active {
+  transform: scale(0.95);
+}
+.btn-cancel {
+  background: #f1f5f9;
+  color: #64748b;
+}
+.btn-submit {
+  background: var(--k-primary-mid);
+  color: white;
+}
+
+.kalper-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  background: #f8fafc;
+  margin-bottom: 15px;
+  transition: 0.2s;
+}
+.kalper-input:focus {
+  outline: none;
+  border-color: var(--k-accent-orange);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(255, 109, 0, 0.1);
+}
+
+/* =========================================
+     8. FOOTER
+     ========================================= */
+.kalper-footer-section {
+  background: var(--k-primary-dark);
+  color: white;
+  padding: 25px 20px;
+  padding-bottom: max(25px, env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: auto;
+  width: 100%;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+}

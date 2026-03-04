@@ -1,0 +1,135 @@
+/* =========================================
+   SCANNER UI & ALERTS (FIXED)
+   ========================================= */
+
+/* 1. Tombol Kembali */
+.kalper-btn-back {
+  background: #ef4444;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.1s;
+}
+.kalper-btn-back:active {
+  transform: scale(0.98);
+}
+
+/* 2. Container Kotak Scanner */
+.kalper-scanner-box {
+  background: black;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  /* Memastikan kotak berbentuk persegi sempurna */
+  aspect-ratio: 1/1;
+  width: 100%;
+}
+
+/* --- PERBAIKAN BUG VIDEO/KAMERA --- */
+/* Memaksa elemen video dari library html5-qrcode agar full screen dalam kotak */
+.kalper-scanner-box video,
+.kalper-scanner-box canvas,
+#reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important; /* Kunci agar gambar tidak gepeng */
+  display: block;
+  border-radius: 20px;
+  border: none !important; /* Hapus border bawaan library */
+}
+
+/* Menyembunyikan elemen UI bawaan html5-qrcode yang kadang muncul */
+#reader__dashboard_section_csr span,
+#reader__dashboard_section_swaplink {
+  display: none !important;
+}
+
+/* 3. Overlay Alert (Pop-up Sukses/Gagal) */
+.kalper-scan-alert-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  background: rgba(255, 255, 255, 0.98);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  animation: popAlert 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Flexbox untuk merapikan isi alert */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+@keyframes popAlert {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Styling Text Alert */
+.alert-icon {
+  font-size: 3rem;
+  margin-bottom: 5px;
+  display: block;
+}
+.alert-title {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #1e293b;
+  display: block;
+}
+.alert-desc {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+.text-success {
+  color: #10b981;
+}
+.text-error {
+  color: #ef4444;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE ADJUSTMENTS
+   ========================================= */
+@media (max-width: 480px) {
+  /* Mengurangi padding wrapper card agar scanner punya ruang lebih luas */
+  .kalper-card-wrapper {
+    padding: 18px !important; /* Timpa padding default 25px */
+  }
+
+  /* Menyesuaikan radius agar pas dengan layar kecil */
+  .kalper-scanner-box {
+    border-radius: 16px;
+  }
+
+  /* Mengurangi ukuran margin/padding container utama sedikit jika perlu */
+  .kalper-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
